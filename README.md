@@ -26,7 +26,8 @@
 ### المتطلبات
 
 - Node.js 20+ LTS
-- Docker & Docker Compose
+- Docker & Docker Compose (للبيئة الإنتاجية)
+- PM2 (للتطوير)
 - Git
 
 ### التثبيت
@@ -39,30 +40,51 @@ cd taskflow-pro
 # Install Dependencies
 cd backend && npm install
 cd ../frontend && npm install
+cd ..
 
-# Start Infrastructure
-docker-compose -f docker-compose.dev.yml up -d
+# طريقة 1: التشغيل باستخدام PM2 (موصى به للتطوير)
+# تشغيل Backend و Frontend معاً
+pm2 start ecosystem.config.cjs
 
-# Run Migrations
-cd backend && npm run db:migrate
+# التحقق من الحالة
+pm2 list
 
-# Seed Database (Optional)
-npm run db:seed
+# عرض اللوجز
+pm2 logs --nostream
 
-# Start Development Servers
+# إعادة التشغيل
+pm2 restart all
+
+# الإيقاف
+pm2 stop all
+
+# طريقة 2: التشغيل اليدوي (عبر نوافذ منفصلة)
 # Terminal 1 (Backend):
 cd backend && npm run dev
 
 # Terminal 2 (Frontend):
 cd frontend && npm run dev
+
+# طريقة 3: مع Docker (للإنتاج)
+docker-compose -f docker-compose.dev.yml up -d
+cd backend && npm run db:migrate
 ```
 
 ### الوصول للتطبيق
 
+#### 🌐 روابط الوصول الحالية (البيئة السحابية):
+
+- **Frontend:** https://5173-i86i1q0q7e76r6j41swvq-b237eb32.sandbox.novita.ai/
+- **Backend API:** https://3001-i86i1q0q7e76r6j41swvq-b237eb32.sandbox.novita.ai/
+- **API Info:** https://3001-i86i1q0q7e76r6j41swvq-b237eb32.sandbox.novita.ai/api
+- **Health Check:** https://3001-i86i1q0q7e76r6j41swvq-b237eb32.sandbox.novita.ai/health
+
+#### 🏠 روابط محلية (عند التشغيل على جهازك):
+
 - **Frontend:** http://localhost:5173
-- **Backend API:** http://localhost:3000
-- **API Docs:** http://localhost:3000/docs
-- **MinIO Console:** http://localhost:9001
+- **Backend API:** http://localhost:3001
+- **API Docs:** http://localhost:3001/docs
+- **MinIO Console:** http://localhost:9001 (عند استخدام Docker)
 
 ## 📚 الوثائق
 
@@ -97,9 +119,37 @@ cd frontend && npm run dev
 
 ## 📅 خارطة الطريق
 
+### ✅ المكتمل
+
 - [x] **المرحلة 0:** الإعداد والتخطيط ✅
-- [x] **المرحلة 0.5:** إعداد البنية التحتية 🔄 (30%)
-- [ ] **المرحلة 1:** MVP - الميزات الأساسية 📋
+- [x] **المرحلة 0.5:** إعداد البنية التحتية 🔄 (80%)
+  - [x] Git repository initialization
+  - [x] Docker Compose configuration (PostgreSQL, Redis, MinIO)
+  - [x] Backend initialization (Hono + TypeScript)
+  - [x] Database schemas (Companies, Divisions, Teams, Users, Permissions)
+  - [x] Frontend initialization (React + Vite + TypeScript)
+  - [x] Tailwind CSS setup with custom theme
+  - [x] Component library (Button, Input, Card)
+  - [x] Main layout with sidebar and navigation
+  - [x] Login page UI
+  - [x] Dashboard page with stats
+  - [x] API client with token refresh
+  - [x] Auth store with Zustand
+  - [x] Offline database with Dexie.js
+  - [x] PM2 configuration for both services
+  - [x] Services running successfully
+  - [ ] Authentication API implementation (المرحلة التالية)
+  - [ ] Database migrations execution (المرحلة التالية)
+
+### 📋 القادم
+
+- [ ] **المرحلة 1:** MVP - الميزات الأساسية
+  - [ ] إكمال Authentication API
+  - [ ] User Management CRUD
+  - [ ] Permission system implementation
+  - [ ] Request management
+  - [ ] Comments and attachments
+  - [ ] Basic notifications
 - [ ] **المرحلة 2:** SLA وتتبع الوقت 📋
 - [ ] **المرحلة 3:** Workflows والأتمتة 📋
 - [ ] **المرحلة 4:** قاعدة المعرفة 📋
@@ -139,4 +189,4 @@ cd frontend && npm run dev
 
 **صنع بـ ❤️ من قبل مجتمع TaskFlow Pro**
 
-**آخر تحديث:** 2024-01-15 | **الإصدار:** 0.2.0 | **الحالة:** 🔄 قيد التطوير
+**آخر تحديث:** 2025-11-12 | **الإصدار:** 0.2.0 | **الحالة:** 🔄 قيد التطوير | **المرحلة:** 0.5 (80%)
