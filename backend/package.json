@@ -1,0 +1,61 @@
+{
+  "name": "taskflow-pro-backend",
+  "version": "0.2.0",
+  "description": "TaskFlow Pro Backend - Modern task management system",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:studio": "drizzle-kit studio",
+    "db:push": "drizzle-kit push",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "keywords": [
+    "taskflow",
+    "task-management",
+    "ticketing",
+    "help-desk"
+  ],
+  "author": "TaskFlow Pro Team",
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.12.0",
+    "@node-rs/argon2": "^1.8.0",
+    "@node-rs/bcrypt": "^1.10.0",
+    "drizzle-orm": "^0.33.0",
+    "hono": "^4.5.0",
+    "postgres": "^3.4.4",
+    "redis": "^4.7.0",
+    "zod": "^3.23.0",
+    "jsonwebtoken": "^9.0.2",
+    "nanoid": "^5.0.7",
+    "bullmq": "^5.12.0",
+    "socket.io": "^4.7.5",
+    "nodemailer": "^6.9.14",
+    "date-fns": "^3.6.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/nodemailer": "^6.4.15",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "drizzle-kit": "^0.24.0",
+    "vitest": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.7.0",
+    "prettier": "^3.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
