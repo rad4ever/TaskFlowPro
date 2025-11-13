@@ -1,15 +1,15 @@
 // Export all schemas and relations
-export * from './companies.js';
-export * from './divisions.js';
-export * from './teams.js';
-export * from './users.js';
-export * from './permissions.js';
+export * from './companies';
+export * from './divisions';
+export * from './teams';
+export * from './users';
+export * from './permissions';
 
 // Re-export for convenience
-import { companies } from './companies.js';
-import { divisions, divisionsRelations } from './divisions.js';
-import { teams, teamsRelations } from './teams.js';
-import { users, usersRelations } from './users.js';
+import { companies } from './companies';
+import { divisions, divisionsRelations } from './divisions';
+import { teams, teamsRelations } from './teams';
+import { users, usersRelations } from './users';
 import {
   permissions,
   roles,
@@ -19,7 +19,7 @@ import {
   rolesRelations,
   rolePermissionsRelations,
   userRolesRelations,
-} from './permissions.js';
+} from './permissions';
 
 export const schema = {
   // Tables

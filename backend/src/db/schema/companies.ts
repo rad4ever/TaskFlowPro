@@ -1,5 +1,4 @@
 import { pgTable, serial, varchar, text, boolean, timestamp, jsonb } from 'drizzle-orm/pg-core';
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 
 // Companies Table
@@ -17,14 +16,27 @@ export const companies = pgTable('companies', {
 });
 
 // Zod Schemas
-export const insertCompanySchema = createInsertSchema(companies, {
+export const insertCompanySchema = z.object({
   name: z.string().min(2).max(255),
   slug: z.string().min(2).max(100).regex(/^[a-z0-9-]+$/),
   domain: z.string().optional(),
   logoUrl: z.string().url().optional(),
+  settings: z.record(z.any()).optional(),
+  isActive: z.boolean().optional(),
 });
 
-export const selectCompanySchema = createSelectSchema(companies);
+export const selectCompanySchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  slug: z.string(),
+  logoUrl: z.string().nullable(),
+  domain: z.string().nullable(),
+  settings: z.record(z.any()),
+  isActive: z.boolean(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+  deletedAt: z.date().nullable(),
+});
 
 // Types
 export type Company = typeof companies.$inferSelect;

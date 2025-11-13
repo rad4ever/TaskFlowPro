@@ -1,10 +1,10 @@
 import { pgTable, serial, integer, varchar, text, boolean, timestamp, jsonb } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
+
 import { z } from 'zod';
-import { companies } from './companies.js';
-import { divisions } from './divisions.js';
-import { teams } from './teams.js';
+import { companies } from './companies';
+import { divisions } from './divisions';
+import { teams } from './teams';
 
 // Users Table
 export const users = pgTable('users', {
@@ -66,27 +66,27 @@ export const usersRelations = relations(users, ({ one }) => ({
 }));
 
 // Zod Schemas
-export const insertUserSchema = createInsertSchema(users, {
-  email: z.string().email(),
-  passwordHash: z.string().min(8),
-  firstName: z.string().min(1).max(100),
-  lastName: z.string().min(1).max(100),
-  phone: z.string().optional(),
-  jobTitle: z.string().max(100).optional(),
-  employeeId: z.string().max(50).optional(),
-  companyId: z.number().int().positive(),
-  divisionId: z.number().int().positive().optional(),
-  teamId: z.number().int().positive().optional(),
-});
-
-export const selectUserSchema = createSelectSchema(users).omit({
-  passwordHash: true,
-  mfaSecret: true,
-});
-
-export const updateUserSchema = insertUserSchema.partial();
-
-// Types
-export type User = typeof users.$inferSelect;
-export type InsertUser = typeof users.$inferInsert;
-export type SafeUser = Omit<User, 'passwordHash' | 'mfaSecret'>;
+// export const insertUserSchema = createInsertSchema(users, {
+//   email: z.string().email(),
+//   passwordHash: z.string().min(8),
+//   firstName: z.string().min(1).max(100),
+//   lastName: z.string().min(1).max(100),
+//   phone: z.string().optional(),
+//   jobTitle: z.string().max(100).optional(),
+//   employeeId: z.string().max(50).optional(),
+//   companyId: z.number().int().positive(),
+//   divisionId: z.number().int().positive().optional(),
+//   teamId: z.number().int().positive().optional(),
+// });
+// 
+// export const selectUserSchema = createSelectSchema(users).omit({
+//   passwordHash: true,
+//   mfaSecret: true,
+// });
+// 
+// export const updateUserSchema = insertUserSchema.partial();
+// 
+// // Types
+// export type User = typeof users.$inferSelect;
+// export type InsertUser = typeof users.$inferInsert;
+// export type SafeUser = Omit<User, 'passwordHash' | 'mfaSecret'>;

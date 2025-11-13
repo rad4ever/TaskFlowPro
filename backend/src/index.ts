@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { serve } from '@hono/node-server';
 import { config } from './config/index.js';
+import authRouter from './routes/auth.js';
 
 // Create Hono app
 const app = new Hono();
@@ -32,8 +33,22 @@ app.get('/api', (c) => {
     description: 'Task Management System API',
     docs: '/api/docs',
     status: 'operational',
+    endpoints: {
+      auth: {
+        register: 'POST /api/auth/register',
+        login: 'POST /api/auth/login',
+        logout: 'POST /api/auth/logout',
+        refresh: 'POST /api/auth/refresh',
+        me: 'GET /api/auth/me',
+        forgotPassword: 'POST /api/auth/forgot-password',
+        resetPassword: 'POST /api/auth/reset-password',
+      },
+    },
   });
 });
+
+// Mount auth routes
+app.route('/api/auth', authRouter);
 
 // Welcome route
 app.get('/', (c) => {

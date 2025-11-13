@@ -1,9 +1,9 @@
-import { pgTable, serial, varchar, text, timestamp, primaryKey, integer } from 'drizzle-orm/pg-core';
+import { pgTable, serial, varchar, text, timestamp, primaryKey, integer, boolean } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
+
 import { z } from 'zod';
-import { users } from './users.js';
-import { companies } from './companies.js';
+import { users } from './users';
+import { companies } from './companies';
 
 // Permissions Table
 export const permissions = pgTable('permissions', {
@@ -82,27 +82,27 @@ export const userRolesRelations = relations(userRoles, ({ one }) => ({
 }));
 
 // Zod Schemas
-export const insertPermissionSchema = createInsertSchema(permissions, {
-  name: z.string().min(3).max(100),
-  category: z.string().min(2).max(50),
-  description: z.string().optional(),
-});
-
-export const insertRoleSchema = createInsertSchema(roles, {
-  name: z.string().min(2).max(100),
-  description: z.string().optional(),
-  companyId: z.number().int().positive().optional(),
-});
-
-export const insertUserRoleSchema = createInsertSchema(userRoles, {
-  userId: z.number().int().positive(),
-  roleId: z.number().int().positive(),
-  scope: z.enum(['company', 'division', 'team']).optional(),
-  scopeId: z.number().int().positive().optional(),
-});
-
-// Types
-export type Permission = typeof permissions.$inferSelect;
-export type Role = typeof roles.$inferSelect;
-export type RolePermission = typeof rolePermissions.$inferSelect;
-export type UserRole = typeof userRoles.$inferSelect;
+// export const insertPermissionSchema = createInsertSchema(permissions, {
+//   name: z.string().min(3).max(100),
+//   category: z.string().min(2).max(50),
+//   description: z.string().optional(),
+// });
+// 
+// export const insertRoleSchema = createInsertSchema(roles, {
+//   name: z.string().min(2).max(100),
+//   description: z.string().optional(),
+//   companyId: z.number().int().positive().optional(),
+// });
+// 
+// export const insertUserRoleSchema = createInsertSchema(userRoles, {
+//   userId: z.number().int().positive(),
+//   roleId: z.number().int().positive(),
+//   scope: z.enum(['company', 'division', 'team']).optional(),
+//   scopeId: z.number().int().positive().optional(),
+// });
+// 
+// // Types
+// export type Permission = typeof permissions.$inferSelect;
+// export type Role = typeof roles.$inferSelect;
+// export type RolePermission = typeof rolePermissions.$inferSelect;
+// export type UserRole = typeof userRoles.$inferSelect;

@@ -1,8 +1,8 @@
 import { pgTable, serial, integer, varchar, text, boolean, timestamp } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
+
 import { z } from 'zod';
-import { divisions } from './divisions.js';
+import { divisions } from './divisions';
 
 // Teams Table
 export const teams = pgTable('teams', {
@@ -26,15 +26,15 @@ export const teamsRelations = relations(teams, ({ one }) => ({
 }));
 
 // Zod Schemas
-export const insertTeamSchema = createInsertSchema(teams, {
-  name: z.string().min(2).max(255),
-  description: z.string().optional(),
-  divisionId: z.number().int().positive(),
-  specialization: z.string().max(100).optional(),
-});
-
-export const selectTeamSchema = createSelectSchema(teams);
-
-// Types
-export type Team = typeof teams.$inferSelect;
-export type InsertTeam = typeof teams.$inferInsert;
+// export const insertTeamSchema = createInsertSchema(teams, {
+//   name: z.string().min(2).max(255),
+//   description: z.string().optional(),
+//   divisionId: z.number().int().positive(),
+//   specialization: z.string().max(100).optional(),
+// });
+// 
+// export const selectTeamSchema = createSelectSchema(teams);
+// 
+// // Types
+// export type Team = typeof teams.$inferSelect;
+// export type InsertTeam = typeof teams.$inferInsert;
