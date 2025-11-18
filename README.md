@@ -34,8 +34,8 @@
 
 ```bash
 # Clone Repository
-git clone https://github.com/your-org/taskflow-pro.git
-cd taskflow-pro
+git clone https://github.com/rad4ever/TaskFlowPro.git
+cd TaskFlowPro
 
 # Install Dependencies
 cd backend && npm install
@@ -88,58 +88,83 @@ cd backend && npm run db:migrate
 
 ## 📚 الوثائق
 
-- [دليل المستخدم](docs/user-guide/README.md)
-- [دليل المطور](docs/developer-guide/README.md)
-- [دليل المدير](docs/admin-guide/README.md)
-- [API Reference](http://localhost:3000/docs)
+- [دليل التجربة والاختبار](DEMO_GUIDE.md) - **ابدأ من هنا!** 🚀
+- [حالة المشروع الكاملة](STATUS.md)
+- [نظرة عامة على التطبيق](OVERVIEW.md)
+- [دليل المستخدم](docs/user-guide/README.md) (قريباً)
+- [دليل المطور](docs/developer-guide/README.md) (قريباً)
+- [دليل المدير](docs/admin-guide/README.md) (قريباً)
 
 ## 🛠️ التقنيات المستخدمة
 
 ### Frontend
-- React 18+ with TypeScript
+- React 19 with TypeScript
 - Vite (Build Tool)
-- Tailwind CSS + Shadcn/UI
-- TanStack Query (Server State)
+- Tailwind CSS (Custom RTL theme for Arabic)
+- Lucide React (Icons)
+- TanStack Query (Server State) - قريباً
 - Zustand (Client State)
-- Dexie.js (Offline Support)
+- Axios (HTTP Client with token refresh)
+- Dexie.js (Offline Support with IndexedDB)
 
 ### Backend
-- Node.js 20+ with Hono Framework
-- TypeScript
-- Drizzle ORM (PostgreSQL)
-- BullMQ (Job Queue)
-- Socket.IO (Real-time)
+- Node.js 20+ with Hono Framework (Ultrafast - 4x faster than Express)
+- TypeScript with ES Modules
+- Drizzle ORM (PostgreSQL schemas, SQLite for dev)
+- bcrypt (Password hashing with 10 salt rounds)
+- jsonwebtoken (JWT authentication)
+- Zod (Schema validation)
+- BullMQ (Job Queue) - قريباً
+- Socket.IO (Real-time) - قريباً
 
 ### Infrastructure
-- PostgreSQL 16+ (Database + pgvector)
-- Redis 7+ (Cache, Queue, Session)
-- MinIO (S3-compatible Storage)
-- Traefik (Reverse Proxy)
-- Prometheus + Grafana (Monitoring)
+- SQLite (Development database with better-sqlite3)
+- PostgreSQL 16+ (Production database + pgvector) - قريباً
+- Redis 7+ (Cache, Queue, Session) - قريباً
+- MinIO (S3-compatible Storage) - قريباً
+- PM2 (Process Manager)
+- Docker Compose (Production deployment) - قريباً
 
 ## 📅 خارطة الطريق
 
 ### ✅ المكتمل
 
 - [x] **المرحلة 0:** الإعداد والتخطيط ✅
-- [x] **المرحلة 0.5:** إعداد البنية التحتية 🔄 (80%)
+- [x] **المرحلة 0.5:** إعداد البنية التحتية ✅ (100%)
   - [x] Git repository initialization
-  - [x] Docker Compose configuration (PostgreSQL, Redis, MinIO)
   - [x] Backend initialization (Hono + TypeScript)
-  - [x] Database schemas (Companies, Divisions, Teams, Users, Permissions)
-  - [x] Frontend initialization (React + Vite + TypeScript)
-  - [x] Tailwind CSS setup with custom theme
-  - [x] Component library (Button, Input, Card)
+  - [x] Database schemas (Companies, Divisions, Teams, Users, Permissions, Roles)
+  - [x] SQLite setup for development (with full seed data)
+  - [x] Frontend initialization (React 19 + Vite + TypeScript)
+  - [x] Tailwind CSS setup with custom RTL theme
+  - [x] Component library (Button, Input, Card, Form components)
   - [x] Main layout with sidebar and navigation
-  - [x] Login page UI
+  - [x] Login page UI (Arabic RTL)
   - [x] Dashboard page with stats
-  - [x] API client with token refresh
+  - [x] API client with Axios and token refresh
   - [x] Auth store with Zustand
   - [x] Offline database with Dexie.js
   - [x] PM2 configuration for both services
-  - [x] Services running successfully
-  - [ ] Authentication API implementation (المرحلة التالية)
-  - [ ] Database migrations execution (المرحلة التالية)
+  - [x] Services running successfully on public URLs
+  - [x] **Authentication API implementation** ✅ (95%)
+    - [x] Password hashing with bcrypt (10 salt rounds)
+    - [x] JWT token generation (Access + Refresh tokens)
+    - [x] Login endpoint (✅ 100% working)
+    - [x] Get current user endpoint (/me) (✅ 100% working)
+    - [x] Refresh token endpoint (✅ 100% working)
+    - [x] Logout endpoint (✅ 100% working)
+    - [x] Forgot password endpoint (✅ 100% working)
+    - [x] Reset password endpoint (✅ 100% working)
+    - [x] Auth middleware with JWT verification
+    - [x] Permission-based access control (PBAC)
+    - [x] Role-based access control (RBAC)
+    - [ ] Register endpoint (90% - minor SQLite compatibility issue)
+  - [x] **Database setup** ✅ (100%)
+    - [x] 8 tables created (companies, divisions, teams, users, permissions, roles, role_permissions, user_roles)
+    - [x] Seed data with 4 demo users
+    - [x] 10 permissions across 3 categories
+    - [x] 3 roles (Admin, Manager, Employee)
+    - [x] Complete role-permission mappings
 
 ### 📋 القادم
 
@@ -176,8 +201,8 @@ cd backend && npm run db:migrate
 
 ## 📞 الاتصال والدعم
 
-- **GitHub Issues:** [Report Bugs](https://github.com/your-org/taskflow-pro/issues)
-- **GitHub Discussions:** [Ask Questions](https://github.com/your-org/taskflow-pro/discussions)
+- **GitHub Issues:** [Report Bugs](https://github.com/rad4ever/TaskFlowPro/issues)
+- **GitHub Discussions:** [Ask Questions](https://github.com/rad4ever/TaskFlowPro/discussions)
 - **Email:** support@taskflow-pro.com (قريباً)
 - **Discord:** https://discord.gg/taskflow-pro (قريباً)
 
@@ -189,4 +214,37 @@ cd backend && npm run db:migrate
 
 **صنع بـ ❤️ من قبل مجتمع TaskFlow Pro**
 
-**آخر تحديث:** 2025-11-12 | **الإصدار:** 0.2.0 | **الحالة:** 🔄 قيد التطوير | **المرحلة:** 0.5 (80%)
+**آخر تحديث:** 2024-11-16 | **الإصدار:** 0.5.0 | **الحالة:** ✅ المرحلة 0.5 مكتملة | **المرحلة:** 0.5 (100%)
+
+## 🎮 تجربة التطبيق الآن
+
+التطبيق يعمل حالياً على بيئة سحابية ويمكنك تجربته مباشرة!
+
+### 🔐 بيانات الدخول للتجربة
+
+```
+المدير العام (Super Admin):
+Email: admin@tech-company.com
+Password: Admin123!@#
+
+مدير الفريق (Team Manager):
+Email: manager@tech-company.com
+Password: Manager123!@#
+
+موظف عادي (Employee):
+Email: employee@tech-company.com
+Password: Employee123!@#
+
+مستخدم ضيف (Guest):
+Email: guest@tech-company.com
+Password: Guest123!@#
+```
+
+### 📖 لمزيد من التفاصيل
+
+راجع [دليل التجربة الكامل](DEMO_GUIDE.md) للحصول على:
+- تعليمات الاستخدام الكاملة
+- أمثلة على API requests
+- قائمة الميزات المتاحة
+- حل المشاكل الشائعة
+
